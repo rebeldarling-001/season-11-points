@@ -1,0 +1,654 @@
+/* =====================================
+   GLOBAL
+===================================== */
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+}
+
+#app{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    max-width:430px;
+    margin:auto;
+    background:var(--bg);
+    overflow:hidden;
+}
+
+/* =====================================
+   LOADER
+===================================== */
+
+#loader{
+    position:fixed;
+    inset:0;
+    background:#050505;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:var(--loader);
+    gap:14px;
+}
+
+.loaderLogo{
+    font-size:22px;
+    font-weight:800;
+    color:var(--gold);
+    letter-spacing:1px;
+}
+
+.loaderSeason{
+    font-size:12px;
+    color:var(--text2);
+}
+
+.loaderBar{
+    width:170px;
+    height:5px;
+    background:#181818;
+    border-radius:999px;
+    overflow:hidden;
+}
+
+.loaderBar span{
+    display:block;
+    width:35%;
+    height:100%;
+    background:linear-gradient(90deg,var(--gold),var(--orange));
+    border-radius:999px;
+    animation:loading 1.3s linear infinite;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:var(--header);
+    height:var(--headerHeight);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 14px;
+
+    background:rgba(8,8,8,.94);
+
+    backdrop-filter:blur(14px);
+
+    border-bottom:1px solid var(--border);
+}
+
+.logoArea{
+    flex:1;
+    margin-left:10px;
+}
+
+.logoArea h1{
+    font-size:15px;
+    font-weight:800;
+    color:var(--gold);
+}
+
+.logoArea span{
+    font-size:10px;
+    color:var(--text2);
+}
+
+#menuBtn{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    background:#141414;
+    border:1px solid var(--border);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:var(--fast);
+}
+
+#menuBtn:active{
+    transform:scale(.95);
+}
+
+.headerActions{
+    display:flex;
+    gap:8px;
+}
+
+.headerActions button{
+
+    width:38px;
+    height:38px;
+
+    border-radius:12px;
+
+    background:#141414;
+
+    border:1px solid var(--border);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:.25s;
+}
+
+.headerActions button:active{
+    transform:scale(.95);
+}
+
+/* =====================================
+   MAIN
+===================================== */
+
+#main{
+    padding-bottom:90px;
+}
+
+#pageContainer{
+    padding:14px;
+    min-height:calc(100vh - 126px);
+}
+/* =====================================
+   DRAWER OVERLAY
+===================================== */
+
+#drawerOverlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(2px);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:var(--normal);
+
+    z-index:var(--overlay);
+}
+
+#drawerOverlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* =====================================
+   SIDE DRAWER
+===================================== */
+
+#drawer{
+
+    position:fixed;
+
+    top:0;
+    left:-280px;
+
+    width:260px;
+    height:100vh;
+
+    background:#0D0D0D;
+
+    border-right:1px solid var(--border);
+
+    transition:var(--normal);
+
+    z-index:var(--drawer);
+
+    overflow-y:auto;
+
+}
+
+#drawer.active{
+
+    left:0;
+
+}
+
+.drawerTop{
+
+    padding:24px 18px;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.drawerTop h2{
+
+    font-size:18px;
+
+    color:var(--gold);
+
+    font-weight:800;
+
+}
+
+.drawerTop p{
+
+    margin-top:4px;
+
+    font-size:11px;
+
+    color:var(--text2);
+
+}
+
+#drawer nav{
+
+    padding:12px;
+
+}
+
+#drawer nav a{
+
+    display:flex;
+
+    align-items:center;
+
+    height:46px;
+
+    padding:0 14px;
+
+    margin-bottom:6px;
+
+    border-radius:14px;
+
+    font-size:13px;
+
+    color:var(--text);
+
+    transition:var(--fast);
+
+}
+
+#drawer nav a:hover{
+
+    background:#161616;
+
+}
+
+#drawer nav a.active{
+
+    background:rgba(244,197,66,.12);
+
+    color:var(--gold);
+
+}
+
+/* =====================================
+   BOTTOM NAVIGATION
+===================================== */
+
+#bottomNav{
+
+    position:fixed;
+
+    left:50%;
+    transform:translateX(-50%);
+
+    bottom:0;
+
+    width:100%;
+    max-width:430px;
+
+    height:var(--bottomHeight);
+
+    background:rgba(10,10,10,.96);
+
+    backdrop-filter:blur(14px);
+
+    border-top:1px solid var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-around;
+
+    z-index:var(--bottom);
+
+}
+
+#bottomNav button{
+
+    flex:1;
+
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:3px;
+
+    color:var(--text2);
+
+    transition:var(--fast);
+
+}
+
+#bottomNav button small{
+
+    font-size:10px;
+
+    font-weight:600;
+
+}
+
+#bottomNav button.active{
+
+    color:var(--gold);
+
+}
+
+#bottomNav button:active{
+
+    transform:scale(.94);
+
+}
+
+/* =====================================
+   COMMON PAGE TITLE
+===================================== */
+
+.pageTitle{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    margin-bottom:14px;
+
+}
+
+.pageSubTitle{
+
+    font-size:12px;
+
+    color:var(--text2);
+
+    margin-top:-8px;
+
+    margin-bottom:16px;
+
+}
+
+/* =====================================
+   SECTION
+===================================== */
+
+.section{
+
+    margin-bottom:20px;
+
+}
+
+.sectionHeader{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:12px;
+
+}
+
+.sectionHeader h2{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:var(--white);
+
+}
+
+.sectionHeader a{
+
+    font-size:11px;
+
+    color:var(--gold);
+
+}
+
+/* =====================================
+   CARD
+===================================== */
+
+.card{
+
+    background:linear-gradient(180deg,#141414,#101010);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:14px;
+
+    box-shadow:var(--shadowSoft);
+
+    margin-bottom:12px;
+
+}
+
+.cardTitle{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    margin-bottom:6px;
+
+}
+
+.cardText{
+
+    font-size:12px;
+
+    color:var(--text2);
+
+    line-height:1.6;
+
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn{
+
+    height:40px;
+
+    padding:0 18px;
+
+    border-radius:12px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:var(--fast);
+
+}
+
+.btnPrimary{
+
+    background:linear-gradient(90deg,var(--gold),var(--orange));
+
+    color:#000;
+
+}
+
+.btnSecondary{
+
+    background:#181818;
+
+    border:1px solid var(--border);
+
+    color:var(--white);
+
+}
+
+.btnDanger{
+
+    background:var(--danger);
+
+    color:#fff;
+
+}
+
+.btn:active{
+
+    transform:scale(.96);
+
+}
+
+/* =====================================
+   BADGES
+===================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    height:24px;
+
+    padding:0 10px;
+
+    border-radius:999px;
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+.badgeGold{
+
+    background:rgba(244,197,66,.12);
+
+    color:var(--gold);
+
+}
+
+.badgeSuccess{
+
+    background:rgba(48,209,88,.12);
+
+    color:var(--success);
+
+}
+
+.badgeDanger{
+
+    background:rgba(255,69,58,.12);
+
+    color:var(--danger);
+
+}
+
+/* =====================================
+   UTILITIES
+===================================== */
+
+.textCenter{
+
+    text-align:center;
+
+}
+
+.mt8{
+
+    margin-top:8px;
+
+}
+
+.mt12{
+
+    margin-top:12px;
+
+}
+
+.mt16{
+
+    margin-top:16px;
+
+}
+
+.mt20{
+
+    margin-top:20px;
+
+}
+
+.mb8{
+
+    margin-bottom:8px;
+
+}
+
+.mb12{
+
+    margin-bottom:12px;
+
+}
+
+.mb16{
+
+    margin-bottom:16px;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+/* =====================================
+   LOADING ANIMATION
+===================================== */
+
+@keyframes loading{
+
+    0%{
+
+        transform:translateX(-170px);
+
+    }
+
+    100%{
+
+        transform:translateX(170px);
+
+    }
+
+}
+

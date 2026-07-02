@@ -1,0 +1,209 @@
+/* =====================================
+   MOBILE FIRST
+===================================== */
+
+html{
+
+    font-size:100%;
+
+}
+
+body{
+
+    min-width:320px;
+
+}
+
+/* =====================================
+   SMALL DEVICES
+===================================== */
+
+@media (max-width:360px){
+
+header{
+
+    padding:0 10px;
+
+}
+
+.logoArea h1{
+
+    font-size:14px;
+
+}
+
+.logoArea span{
+
+    font-size:9px;
+
+}
+
+.headerActions{
+
+    gap:5px;
+
+}
+
+.headerActions button,
+#menuBtn{
+
+    width:34px;
+    height:34px;
+
+}
+
+.heroTitle{
+
+    font-size:18px;
+
+}
+
+.btn{
+
+    height:38px;
+
+    font-size:12px;
+
+    padding:0 14px;
+
+}
+
+.statValue{
+
+    font-size:18px;
+
+}
+
+.teamLogo{
+
+    width:46px;
+    height:46px;
+
+}
+
+.playerAvatar{
+
+    width:44px;
+    height:44px;
+
+}
+
+.profileAvatar{
+
+    width:66px;
+    height:66px;
+
+}
+
+}
+
+/* =====================================
+   DEFAULT MOBILE
+===================================== */
+
+@media (min-width:361px) and (max-width:430px){
+
+#app{
+
+    width:100%;
+
+}
+
+}
+
+/* =====================================
+   LARGE PHONES
+===================================== */
+
+@media (min-width:431px){
+
+body{
+
+    display:flex;
+
+    justify-content:center;
+
+    background:#000;
+
+}
+
+#app{
+
+    width:430px;
+
+    min-height:100vh;
+
+    box-shadow:0 0 40px rgba(0,0,0,.45);
+
+}
+
+#bottomNav{
+
+    width:430px;
+
+}
+
+}
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (min-width:768px){
+
+#app{
+
+    width:430px;
+
+}
+
+}
+
+/* =====================================
+   LANDSCAPE
+===================================== */
+
+@media (orientation:landscape){
+
+#pageContainer{
+
+    min-height:calc(100vh - 126px);
+
+}
+
+}
+
+/* =====================================
+   SAFE AREA SUPPORT
+===================================== */
+
+header{
+
+    padding-top:env(safe-area-inset-top);
+
+}
+
+#bottomNav{
+
+    padding-bottom:env(safe-area-inset-bottom);
+
+}
+
+/* =====================================
+   TOUCH OPTIMIZATION
+===================================== */
+
+button,
+a{
+
+    touch-action:manipulation;
+
+}
+
+input,
+textarea,
+select{
+
+    font-size:16px;
+
+}
