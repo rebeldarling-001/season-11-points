@@ -4,210 +4,197 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
 <title>FREEFIREXIPL | Season 11</title>
 
-<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.png">
 
-<link rel="stylesheet" href="reset.css">
-<link rel="stylesheet" href="variables.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="components.css">
-<link rel="stylesheet" href="animations.css">
-<link rel="stylesheet" href="responsive.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
 <body>
 
-<div id="app">
+<!--==============================
+SPLASH SCREEN
+===============================-->
 
-    <!-- Loading Screen -->
-    <div id="loader">
+<div id="splash">
 
-        <div class="loaderLogo">
-            FREEFIREXIPL
-        </div>
+<div class="glow"></div>
 
-        <div class="loaderSeason">
-            Season 11
-        </div>
+<div class="logoBox">
 
-        <div class="loaderBar">
-            <span></span>
-        </div>
+<img src="logo.png" class="logo">
 
-    </div>
+<h1>FREEFIRE<span>XIPL</span></h1>
 
-    <!-- Drawer Background -->
-
-    <div id="drawerOverlay"></div>
-
-    <!-- Side Drawer -->
-
-    <aside id="drawer">
-
-        <div class="drawerTop">
-
-            <h2>FREEFIREXIPL</h2>
-
-            <p>Season 11</p>
-
-        </div>
-
-        <nav>
-
-            <a href="#">Home</a>
-
-            <a href="#">League</a>
-
-            <a href="#">Schedule</a>
-
-            <a href="#">Standings</a>
-
-            <a href="#">Teams</a>
-
-            <a href="#">Players</a>
-
-            <a href="#">Announcements</a>
-
-            <a href="#">Gallery</a>
-
-            <a href="#">Hall Of Fame</a>
-
-            <a href="#">Statistics</a>
-
-            <a href="#">Settings</a>
-
-            <a href="#">About</a>
-
-        </nav>
-
-    </aside>
-
-    <!-- Main Screen -->
-
-    <main id="main">
-
-        <!-- Header -->
-
-        <header>
-
-            <button id="menuBtn">
-
-                ☰
-
-            </button>
-
-            <div class="logoArea">
-
-                <h1>FREEFIREXIPL</h1>
-
-                <span>Season 11</span>
-
-            </div>
-
-            <div class="headerActions">
-
-                <button>
-
-                    🔍
-
-                </button>
-
-                <button>
-
-                    🔔
-
-                </button>
-
-                <button>
-
-                    👤
-
-                </button>
-
-            </div>
-
-        </header>
-
-        <!-- Dynamic Page -->
-
-        <section id="pageContainer">
-
-        </section>
-
-    </main>
-
-    <!-- Bottom Navigation -->
-
-    <nav id="bottomNav">
-
-        <button class="active">
-
-            🏠
-
-            <small>Home</small>
-
-        </button>
-
-        <button>
-
-            🏆
-
-            <small>League</small>
-
-        </button>
-
-        <button>
-
-            🎮
-
-            <small>Match</small>
-
-        </button>
-
-        <button>
-
-            👥
-
-            <small>Teams</small>
-
-        </button>
-
-        <button>
-
-            👤
-
-            <small>Profile</small>
-
-        </button>
-
-    </nav>
+<p>SEASON 11</p>
 
 </div>
 
-<script src="config.js"></script>
-<script src="storage.js"></script>
-<script src="app.js"></script>
-<script src="router.js"></script>
-<script src="navigation.js"></script>
-<script src="auth.js"></script>
-<script src="ui.js"></script>
-<script src="home.js"></script>
-<script src="league.js"></script>
-<script src="teams.js"></script>
-<script src="players.js"></script>
-<script src="matches.js"></script>
-<script src="standings.js"></script>
-<script src="admin.js"></script>
-<script src="captain.js"></script>
-<script src="notifications.js"></script>
-<script src="search.js"></script>
+<div class="loader">
 
+<div class="progress"></div>
+
+</div>
+
+</div>
+
+<!--==============================
+BACKGROUND
+===============================-->
+
+<div class="bgAnimation">
+
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+<!--==============================
+HOME
+===============================-->
+
+<div id="home">
+
+<header>
+
+<img src="logo.png" class="topLogo">
+
+<h2>FREEFIREXIPL</h2>
+
+</header>
+
+<section class="hero">
+
+<h1>
+
+Season <span>11</span>
+
+</h1>
+
+<p>
+
+Official Points Table & Player Statistics
+
+</p>
+
+</section>
+
+<div class="dashboard">
+
+<div class="dashCard">
+
+<h4>🏆</h4>
+
+<h2 id="teamCount">8</h2>
+
+<p>Teams</p>
+
+</div>
+
+<div class="dashCard">
+
+<h4>🎯</h4>
+
+<h2 id="playerCount">15</h2>
+
+<p>Players</p>
+
+</div>
+
+<div class="dashCard">
+
+<h4>🔥</h4>
+
+<h2 id="matchCount">0</h2>
+
+<p>Matches</p>
+
+</div>
+
+</div>
+
+<div class="buttonArea">
+
+<a href="points.html">
+
+<button>
+
+POINTS TABLE
+
+</button>
+
+</a>
+
+<a href="players.html">
+
+<button>
+
+PLAYER STATS
+
+</button>
+
+</a>
+
+</div>
+
+<div class="seasonCard">
+
+<h3>8 TEAMS</h3>
+
+<h3>15 PLAYERS</h3>
+
+<h3>SEASON 11</h3>
+
+</div>
+
+<footer>
+
+FREEFIREXIPL © 2026
+
+</footer>
+
+</div>
+
+<script src="data.js"></script>
+
+<script src="script.js"></script>
+<nav class="bottomNav">
+
+<a href="index.html" class="navItem active">
+🏠
+<span>Home</span>
+</a>
+
+<a href="points.html" class="navItem">
+🏆
+<span>Points</span>
+</a>
+
+<a href="players.html" class="navItem">
+🎯
+<span>Players</span>
+</a>
+
+</a>
+</nav>
 </body>
-
 </html>
+
+
+
