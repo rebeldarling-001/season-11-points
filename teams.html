@@ -3,7 +3,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meet The Teams - FREEFIRE XIPL Season 12</title>
+<title>Meet The Teams - FREEFIRE XIPL Season 12 (Premium)</title>
 <meta name="description" content="Live franchise auction for FREEFIRE XIPL Season 12 - apply as a captain, bid in real time, and see every squad."><meta name="theme-color" content="#050a14"><meta property="og:type" content="website"><meta property="og:title" content="Meet The Teams - FREEFIRE XIPL Season 12"><meta property="og:description" content="Eight franchises. One Season 12 title. See every team, captain and squad.">
 <script>(function(){try{var n=navigator,c=n.connection;if((n.deviceMemory&&n.deviceMemory<=3)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(c&&c.saveData))document.documentElement.classList.add("lite")}catch(e){}})();</script>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js">
@@ -614,7 +614,7 @@ html.fa-lock,html.fa-lock body{overflow:hidden}
 .pbanner:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.04) 22px 44px)}
 .pbanner>*{position:relative}.pbanner .chip{align-self:flex-start}
 .pbanner h1{font-size:clamp(38px,12vw,60px);line-height:.95;margin-top:14px;color:#ffb800}.pbanner p{margin-top:10px;color:#d4d4dc;letter-spacing:.03em;text-shadow:0 1px 8px rgba(0,0,0,.7)}.pbanner h1{text-shadow:0 2px 16px rgba(0,0,0,.6)}.pbanner .chip{box-shadow:0 6px 18px -6px rgba(255,184,0,.55)}</style>
-<section class="sec l1 fa-sec" id="teams"><div class="fa-eye rv"><span class="chip d">Season 12 &middot; Teams</span></div>
+<section class="sec l1 fa-sec" id="teams"><div class="fa-eye rv"><span class="chip d">Season 12 &middot; Premium Showcase</span></div>
 <h2 class="d rv d1">Franchises</h2><p class="fa-lead rv d2">All 8 teams of the season. Captains and prices appear once the franchise auction is over.</p>
 <div class="sc" id="sc" aria-live="polite" style="margin-top:18px"></div></section>
 </main>
@@ -1336,7 +1336,7 @@ html.tv-lock,html.tv-lock body{overflow:hidden!important}
 #teams .sc-t.new{animation:none}#teams .sc-t.new.in{animation:scRise .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc((var(--i) % 2)*110ms)}
 @keyframes scRise{from{opacity:0;transform:translate3d(0,38px,0) scale(.96)}to{opacity:1;transform:none}}
 #teams .sc-t.tap:active{transform:scale(.975)}
-#teams .sc-t.pz .sc-lg img{animation-play-state:paused}
+#teams .sc-t.xoff .sc-lg img{animation-play-state:paused}
 #teams .sc-lg img{will-change:transform;transform:translateZ(0)}
 #teams .sc-top{background:repeating-conic-gradient(from 0deg at 50% 74%,rgba(255,255,255,.11) 0 5deg,transparent 5deg 12deg),radial-gradient(70% 90% at 50% 100%,rgba(255,255,255,.42),transparent 70%),linear-gradient(165deg,color-mix(in srgb,var(--c) 62%,#000),var(--c) 62%,color-mix(in srgb,var(--c) 55%,#fff))}
 #teams .sc-t.sold .sc-top{background:repeating-conic-gradient(from 0deg at 50% 74%,rgba(255,244,200,.2) 0 5deg,transparent 5deg 12deg),radial-gradient(70% 90% at 50% 100%,rgba(255,236,170,.65),transparent 70%),linear-gradient(165deg,color-mix(in srgb,var(--c) 62%,#000),var(--c) 55%,#f2cf72)}
@@ -1416,7 +1416,7 @@ footer,#squads,#start,#season{content-visibility:visible!important;contain-intri
 #teams .sc-t{contain:layout paint style}
 @keyframes scRise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
 #teams .sc-t.in,#teams .sc-t.new.in{animation:scRise .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:0s}
-#teams .sc-t.in:nth-child(even),#teams .sc-t.new.in:nth-child(even){animation-delay:.08s}
+#teams .sc-t.in:nth-child(even),#teams .sc-t.new.in:nth-child(even){animation-delay:.06s}
 #teams .sc-t.noanim,#teams .sc-t.noanim.in{animation:none!important;opacity:1}
 
 /* full-screen team view: compositor-only open/close (was a clip-path animation) */
@@ -1435,10 +1435,86 @@ footer,#squads,#start,#season{content-visibility:visible!important;contain-intri
 html.lite .lgh .xi b,html.lite #boot .bt-rv,html.lite #teams .sc-lg img,html.lite .tv-rays{animation:none!important}
 @media (prefers-reduced-motion:reduce){.tv{transition:none}#teams .sc-t.in,#teams .sc-t.new.in{animation:none}}
 </style>
+<style id="logo-pop">
+/* ===== logos pop once, only when scrolled near them ===== */
+#teams .sc-t.new .sc-lg{animation:none}
+#teams .sc-t:not(.lp) .sc-lg{opacity:0;transform:scale(.35) rotate(-18deg)}
+#teams .sc-t.lp .sc-lg{opacity:1;transform:none}
+#teams .sc-t.lp.pop .sc-lg{animation:scPop .6s cubic-bezier(.22,.8,.3,1) .08s both;will-change:transform,opacity}
+@keyframes scPop{0%{opacity:0;transform:scale(.35) rotate(-18deg)}55%{opacity:1;transform:scale(1.12) rotate(4deg)}78%{opacity:1;transform:scale(.97) rotate(-1deg)}100%{opacity:1;transform:none}}
+/* idle floating only starts once the logo has appeared; permanent GPU hints dropped */
+#teams .sc-t:not(.lp) .sc-lg img{animation:none}
+#teams .sc-lg img{will-change:auto}
+@media (prefers-reduced-motion:reduce){#teams .sc-t:not(.lp) .sc-lg{opacity:1;transform:none}#teams .sc-t.lp.pop .sc-lg{animation:none}}
+</style>
+<style id="premium">
+/* ===== premium layer ===== */
+/* logo pop: burst ring + soft glow ring each time it appears */
+#teams .sc-lg:after{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(var(--rgb),.6);opacity:0;pointer-events:none}
+#teams .sc-t.lp.pop .sc-lg:after{animation:scRing .7s cubic-bezier(.2,.7,.3,1) .15s both}
+@keyframes scRing{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.55)}}
+/* gold gloss that follows the pointer */
+#teams .sc-gl{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.5),rgba(255,214,120,.16) 42%,transparent 66%)}
+#teams .sc-t.hv .sc-gl{opacity:1}
+#teams .sc-t{transition:transform .22s ease-out}
+/* premium heading: gold rule + soft spotlight backdrop */
+#teams h2:after{content:"";display:block;width:64px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#b08a35,#f7e4a6,#b08a35);}
+#teams{background:radial-gradient(60% 40% at 80% 0%,rgba(255,214,120,.35),transparent 70%),radial-gradient(50% 35% at 0% 60%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,#e9f1ff,#d3e3fb 60%,#c4d9f7)!important}
+/* quick-jump chips */
+.sc-jump{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sc-jump::-webkit-scrollbar{display:none}
+.sc-jb{flex:none;display:flex;align-items:center;gap:7px;padding:5px 14px 5px 6px;border-radius:999px;border:1px solid rgba(176,138,53,.5);background:rgba(255,255,255,.9);color:#0b1220;font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 6px 12px -8px rgba(30,50,100,.5);transition:transform .15s,background .15s}
+.sc-jb:active{transform:scale(.94);background:#fff6d8}
+.sc-jb img{width:26px;height:26px;object-fit:contain}
+@media (hover:hover){.sc-jb:hover{background:#fff6d8;transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){#teams .sc-t.lp.pop .sc-lg:after{animation:none}#teams .sc-t{transition:none}}
+</style>
+<style id="smooth-final">
+/* ===== SMOOTHNESS: nothing animates on the main thread while you scroll ===== */
+/* header logo glow: filter animation repainted every frame -> static glow */
+.lgh .xi{animation:none!important;filter:drop-shadow(0 0 8px rgba(255,184,0,.5))}
+html.scr .tk .tr,html.scr .lgh .xi b{animation-play-state:paused}
+/* each card is its own isolated layer; page scroll never re-lays-out or repaints it */
+#teams .sc-t{contain:layout paint style}
+/* touch: no hover transitions, no sticky hover states, instant taps */
+@media (hover:none){#teams .sc-gl{display:none}.sc-jb:hover{transform:none}}
+/* no browser scroll-anchoring: stops the page jumping when something near the bottom changes */
+html,body{overflow-anchor:none;overscroll-behavior-y:none}
+/* footer/bottom area never changes size while you scroll or the browser bar slides */
+footer{contain:layout style}
+body{-webkit-font-smoothing:antialiased}
+</style>
 
 <script>(function(){var h=document.documentElement,on=false,last=0,tm=0;if(!matchMedia("(max-width:820px),(hover:none) and (pointer:coarse)").matches)return;
 function chk(){if(performance.now()-last>=160){on=false;tm=0;h.classList.remove("scr")}else tm=setTimeout(chk,160)}
 addEventListener("scroll",function(){last=performance.now();if(!on){on=true;h.classList.add("scr");tm=setTimeout(chk,160)}},{passive:true})})();</script>
+
+<style id="final-premium">
+/* ===== FINAL: steady geometry + premium finish (phone first) ===== */
+html{overflow-anchor:none;-webkit-text-size-adjust:100%}
+#teams .sc-t{min-height:330px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#teams .sc-grid{align-items:stretch}
+.sc-jb,.tv button,#teams .sc-h{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* card surface: soft top light + lighter shadow (cheaper to paint, richer to look at) */
+#teams .sc-t{box-shadow:0 14px 24px -18px rgba(var(--rgb),.6),0 2px 6px rgba(30,50,100,.1),inset 0 1px 0 rgba(255,255,255,.95)}
+#teams .sc-t.sold{box-shadow:0 14px 24px -16px rgba(214,160,40,.75),0 2px 6px rgba(120,90,20,.15),inset 0 1px 0 rgba(255,255,255,.95)}
+#teams .sc-stats div{box-shadow:0 10px 18px -14px rgba(30,50,100,.45),0 0 0 1px rgba(201,162,74,.38),inset 0 1px 0 #fff}
+#teams .sc-stats div:before{content:"";position:absolute;left:22%;right:22%;top:0;height:2px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,#d9b45a,transparent)}
+/* quick-jump chips stay under the header while you scroll the cards */
+#teams .sc-jump{position:sticky;top:var(--fah,94px);z-index:30;margin:0 -5vw 12px;padding:8px 5vw 10px;background:linear-gradient(180deg,rgba(228,237,252,.97),rgba(228,237,252,.9));border-bottom:1px solid rgba(176,138,53,.25);scroll-padding:0 5vw}
+.sc-jb{transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.sc-jb.on{background:linear-gradient(180deg,#ffe08a,#ffb800);border-color:#b8860b;color:#1a1000;box-shadow:0 6px 12px -8px rgba(184,134,11,.8)}
+.sc-jb:focus-visible{outline:2px solid #b8860b;outline-offset:2px}
+@media(hover:none){.sc-jb:hover{background:rgba(255,255,255,.9)}.sc-jb.on:hover{background:linear-gradient(180deg,#ffe08a,#ffb800)}}
+/* card jump target sits below the sticky header + chips */
+#teams .sc-t{scroll-margin-top:calc(var(--fah,94px) + 70px)}
+/* team full-screen view: crisp, no extra layers */
+.tv{-webkit-font-smoothing:antialiased}
+.tv-x:active{transform:scale(.92)}
+/* the banner + sections never repaint on their own */
+.pbanner,#teams.sec,footer{backface-visibility:hidden}
+@media (prefers-reduced-motion:reduce){.sc-jb{transition:none}}
+</style>
 <script id="sc-js">
 (function(){
 'use strict';
@@ -1459,14 +1535,14 @@ function card(t,i,d){
   else bd='<span class="sc-bd"><span class="sc-lb">Captain</span><span class="sc-chip">'+clock+'Upcoming</span></span>';
   var pl='';
   if(false){var a=t.players||[];pl='<div class="sc-r"><ul>'+(a.length?a.map(function(p,j){return '<li style="--j:'+j+'"><span>'+esc(p.ign||'-')+'</span><small>'+esc(p.real_name||'')+'</small></li>'}).join(''):'<li class="nil">Players not announced yet</li>')+'</ul></div>'}
-  return '<div class="sc-t'+(d.freshCard?' new':'')+(tap?' tap':'')+(rev?' sold':'')+(open[t.id]&&tap?' open':'')+'" data-id="'+esc(t.id)+'" data-code="'+esc(t.id)+'" style="--c:'+esc(t.color)+';--rgb:'+rgb+';--i:'+i+'">'+(rev?'<i class="sc-rib">Sold</i>':'<i class="sc-no">N°'+(i<9?'0':'')+(i+1)+'</i>')+'<button class="sc-h" type="button" '+(tap?'aria-haspopup="dialog"':'tabindex="-1"')+'><span class="sc-top"><span class="sc-lg"><img src="'+esc(t.logo)+'" alt="" width="116" height="116" decoding="async" onerror="this.outerHTML=\''+esc(t.id)+'\'"></span><span class="sc-id"><b class="sc-code">'+esc(t.id)+'</b><span class="sc-fn">'+esc(t.name)+'</span></span></span>'+bd+'<span class="sc-pl">'+(tap?'<span>View team</span>'+chev:'<span>Players to be announced</span>')+'</span></button>'+pl+'</div>';
+  return '<div class="sc-t'+(d.freshCard?' new':'')+(tap?' tap':'')+(rev?' sold':'')+(open[t.id]&&tap?' open':'')+'" data-id="'+esc(t.id)+'" data-code="'+esc(t.id)+'" style="--c:'+esc(t.color)+';--rgb:'+rgb+';--i:'+i+'">'+(rev?'<i class="sc-rib">Sold</i>':'<i class="sc-no">N°'+(i<9?'0':'')+(i+1)+'</i>')+'<i class="sc-gl"></i><button class="sc-h" type="button" '+(tap?'aria-haspopup="dialog"':'tabindex="-1"')+'><span class="sc-top"><span class="sc-lg"><img src="'+esc(t.logo)+'" alt="" width="116" height="116" decoding="async" onerror="this.outerHTML=\''+esc(t.id)+'\'"></span><span class="sc-id"><b class="sc-code">'+esc(t.id)+'</b><span class="sc-fn">'+esc(t.name)+'</span></span></span>'+bd+'<span class="sc-pl">'+(tap?'<span>View team</span>'+chev:'<span>Players to be announced</span>')+'</span></button>'+pl+'</div>';
 }
 function paint(d){
   LAST=d;
   d.freshCard=first;d.freshCap=d.all&&!wasAll;
-  root.innerHTML='<i class="sc-sweep"></i><div class="sc-stats"><div><b>8</b><span>Franchises</span></div><div><b>'+d.sold+'<em>/8</em></b><span>Captains</span></div><div><b>'+(d.players?'Live':'Soon')+'</b><span>Squads</span></div></div><div class="sc-grid">'+d.teams.map(function(t,i){return card(t,i,d)}).join('')+'</div>';
+  root.innerHTML='<i class="sc-sweep"></i><div class="sc-jump" role="navigation" aria-label="Jump to a team">'+d.teams.map(function(t){return '<button type="button" class="sc-jb" data-go="'+esc(t.id)+'"><img src="'+esc(t.logo)+'" alt="" width="26" height="26" decoding="async"><span>'+esc(t.id)+'</span></button>'}).join('')+'</div><div class="sc-stats"><div><b>8</b><span>Franchises</span></div><div><b>'+d.sold+'<em>/8</em></b><span>Captains</span></div><div><b>'+(d.players?'Live':'Soon')+'</b><span>Squads</span></div></div><div class="sc-grid">'+d.teams.map(function(t,i){return card(t,i,d)}).join('')+'</div>';
   if(!first&&(d.freshCap||(d.players&&!wasPl))){root.classList.remove('go');void root.offsetWidth;root.classList.add('go')}
-  watch();if(d.freshCard)count();
+  watch();actWatch();if(d.freshCard)count();
   first=false;wasAll=d.all;wasPl=d.players;
   pill(true,d.all?'Auction complete':'Auction in progress');
 }
@@ -1488,8 +1564,51 @@ function pull(){
   }).then(function(m){teams.forEach(function(t){t.players=(m[t.id]||[]).map(function(p){return{ign:p.ign,real_name:p.real_name}})})}));
   return Promise.all(jobs).then(function(){busy=false;var d={all:all,sold:sold,players:PLAYERS,teams:teams},x=JSON.stringify(d);if(x===sig)return;sig=x;paint(d)},function(){busy=false;if(first){var d={all:false,sold:0,players:PLAYERS,teams:teams};sig='';paint(d)}pill(false,'Offline')});
 }
-var IO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var c=e.target;if(e.isIntersecting){c.classList.add('in');c.classList.remove('pz')}else{c.classList.add('pz')}})},{rootMargin:'320px 0px',threshold:0}):null;
-function watch(){root.querySelectorAll('.sc-t').forEach(function(c){if(!first)c.classList.add('in','noanim');if(IO)IO.observe(c);else c.classList.add('in')})}
+/* pause idle animation for cards that are far off-screen */
+var IO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('xoff',!e.isIntersecting)})},{rootMargin:'200px 0px',threshold:0}):null;
+/* reveal + logo pop: replays every time a card scrolls near, going down OR up */
+var armed=false,pend=[],armSched=false,IOK='IntersectionObserver' in window;
+function enter(c){if(c.classList.contains('lp'))return;c.classList.remove('noanim');c.classList.add('in','lp','pop')}
+function leave(c){c.classList.remove('lp','pop')}
+var NEAR=IOK?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){enter(e.target);NEAR.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px',threshold:0}):null;
+/* reset only once a card is well out of view, so edge jitter never flickers */
+var FAR=null;
+function arm(){
+  if(armed)return;armed=true;
+  pend.forEach(function(c){if(!c.isConnected)return;if(NEAR)NEAR.observe(c);else enter(c)});pend=[];
+}
+/* wait for the splash so the first pops are actually seen */
+function armSoon(){
+  if(armed||armSched)return;armSched=true;
+  if(!document.getElementById('boot')){arm();return}
+  var t0=Date.now(),iv=setInterval(function(){
+    var s=document.getElementById('boot');
+    if(!s||s.classList.contains('out')||Date.now()-t0>8000){clearInterval(iv);setTimeout(arm,s?120:0)}
+  },100);
+}
+function watch(){
+  root.querySelectorAll('.sc-t').forEach(function(c){
+    if(IO)IO.observe(c);if(FAR)FAR.observe(c);
+    if(!first){var r=c.getBoundingClientRect();if(r.bottom>-160&&r.top<innerHeight+160)c.classList.add('in','lp','noanim')}
+    if(armed){if(NEAR)NEAR.observe(c);else enter(c)}else pend.push(c);
+  });
+  armSoon();
+}
+root.addEventListener('animationend',function(e){if(e.animationName!=='scPop')return;var c=e.target.closest&&e.target.closest('.sc-t');if(c)c.classList.remove('pop')});
+/* premium: 3D tilt + moving gloss on hover (mouse devices only) */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  var tc=null,traf=0,px=0,py=0;
+  root.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.sc-t');if(!c)return;tc=c;px=e.clientX;py=e.clientY;
+    if(!traf)traf=requestAnimationFrame(function(){traf=0;if(!tc)return;var r=tc.getBoundingClientRect(),x=(px-r.left)/r.width,y=(py-r.top)/r.height;
+      tc.style.setProperty('--mx',(x*100).toFixed(1)+'%');tc.style.setProperty('--my',(y*100).toFixed(1)+'%');
+      tc.style.transform='perspective(900px) rotateX('+((.5-y)*7).toFixed(2)+'deg) rotateY('+((x-.5)*9).toFixed(2)+'deg) translateY(-4px)';tc.classList.add('hv')})},{passive:true});
+  root.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest('.sc-t');if(!c||c.contains(e.relatedTarget))return;c.style.transform='';c.classList.remove('hv');if(tc===c)tc=null});
+}
+/* premium: active chip follows the card in the middle of the screen */
+var lockAct=0;var ACT=IOK?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||Date.now()<lockAct)return;var id=e.target.dataset.id;root.querySelectorAll('.sc-jb').forEach(function(b){b.classList.toggle('on',b.dataset.go===id)})})},{rootMargin:'-42% 0px -42% 0px',threshold:0}):null;
+function actWatch(){if(!ACT)return;root.querySelectorAll('.sc-t').forEach(function(c){ACT.observe(c)})}
+/* premium: quick-jump chips */
+root.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.sc-jb');if(!b)return;lockAct=Date.now()+1400;root.querySelectorAll('.sc-jb').forEach(function(x){x.classList.toggle('on',x===b)});var c=cardOf(b.dataset.go);if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
 function count(){root.querySelectorAll('.sc-stats b').forEach(function(b){var n=b.firstChild;if(!n||n.nodeType!==3)return;var v=parseInt(n.nodeValue,10);if(isNaN(v)||v<1)return;var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1000);n.nodeValue=Math.round(v*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
 var TV=null,TVcard=null,TVi=0,TVbusy=false,TX=0,TY=0;
 function cardOf(id){return root.querySelector('.sc-t[data-id="'+id+'"]')}
@@ -1532,6 +1651,8 @@ function openTeam(c){
   document.body.appendChild(TV);document.documentElement.classList.add('tv-lock');
   requestAnimationFrame(function(){requestAnimationFrame(function(){if(TV)TV.classList.add('on')})});
   TV.querySelector('.tv-x').addEventListener('click',function(){closeTeam()});
+  TV.addEventListener('touchstart',function(e){var t=e.touches[0];TX=t.clientX;TY=t.clientY},{passive:true});
+  TV.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-TX,dy=t.clientY-TY;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)go(dx<0?1:-1)},{passive:true});
   try{history.pushState({tv:1},'')}catch(e){}
 }
 function go(d){
@@ -1547,7 +1668,7 @@ function closeTeam(fromPop){
   if(fromPop!==true){try{if(history.state&&history.state.tv)history.back()}catch(e){}}
 }
 window.addEventListener('popstate',function(){if(TV)closeTeam(true)});
-document.addEventListener('keydown',function(e){if(!TV)return;if(e.key==='Escape')closeTeam();});
+document.addEventListener('keydown',function(e){if(!TV)return;if(e.key==='Escape')closeTeam();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
 root.addEventListener('click',function(e){
   var h=e.target.closest('.sc-h'),c=h&&h.parentNode;if(!c||!c.classList.contains('sc-t'))return;
   openTeam(c);
