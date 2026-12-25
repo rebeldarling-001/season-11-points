@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IPL Player Auction</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IPL Auction Center</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#10163a;--blue:#2338d8;--coral:#ff4f5e;--lime:#d8ff4a;--mute:#6d7396}
@@ -691,7 +691,7 @@ let skip=false;try{skip=sessionStorage.getItem('ipl_skip');sessionStorage.remove
 if(skip)return b.remove();
 const open=()=>{b.classList.add('open');setTimeout(()=>b.remove(),700)};b.onclick=open;setTimeout(open,2000)})();
 </script>
-<h1 class="hero"><em>IPL Player</em><strong>Auction</strong><span>The big bid, 100 Cr purse</span></h1>
+<h1 class="hero"><em>IPL Auction</em><strong>Center</strong><span>The big bid, 100 Cr purse</span></h1>
 <div id="quick"><button id="revBtn" class="alt">📥 Player suggestions</button></div>
 <div id="top" class="row" hidden><button id="restart">▶ Start auction</button><button id="stop" class="alt danger">↻ Restart auction</button></div>
 <div id="modeBox" hidden style="display:flex;gap:8px;margin:8px 0"><button type="button" data-mode="0" style="flex:1">Full purse</button><button type="button" data-mode="5" style="flex:1">5 players</button></div><p id="modeNote" style="text-align:center;margin:4px 0"></p>
@@ -1887,4 +1887,5 @@ html body #hx button{display:block;width:100%;margin:10px 0 0;padding:12px;borde
 html body #hx button.red{background:#b51b33;border-color:#ff5468}
 html body #hx button.plain{background:none;border-color:#8fa2e055;color:#aebbe6}
 </style>
+<style id="overlay-fix">html body.rooms>#hx{display:grid!important}html body.rooms>#eyeSheet:not([hidden]){display:block!important}</style>
 </body></html>
