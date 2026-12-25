@@ -1652,9 +1652,9 @@ function lobby(){
   if(R.phase!=='lobby')return;announce();const mine=R.caps.find(x=>x.id===uid),n=R.caps.length;
   const hn=host?myName:hname||'Host';
   box(`<div class="lb-head"><h2>${esc(title(rname,hn))}</h2><p>Hosted by ${esc(hn)}</p><div class="lb-meta"><div><small>Room code</small><b>${code}</b></div><div><small>Teams joined</small><b>${n} / 10</b></div></div></div>
-  <p class="lb-status">${mine?host?'Tap other teams to add or remove a computer':'Waiting for the host to start':'Pick your team below'}</p>
-  <h3 class="lb-h">Teams</h3><div class="qt">${FR.map(f=>{const p=R.caps.find(x=>x.team===f[0]);return `<button data-qt="${f[0]}" class="${p?'on':''}"><tl-g class="tl" data-t="${f[0]}"></tl-g>${p?esc(p.bot?'CPU':p.name):'Open'}</button>`}).join('')}</div>
-  ${host?`<button id="qstart" ${n<2||!mine?'disabled':''}>Start auction (${n} teams)</button><button id="qall" class="alt">Fill rest with computer</button><button id="qclr" class="alt">Remove computers</button>`:''}
+  <p class="lb-status">${mine?host?'Tap <b>+ Add</b> to put a computer in a team. Tap <b>✕ Remove</b> to take it out.':'Waiting for the host to start':'First, tap a team to make it yours'}</p>
+  <h3 class="lb-h">Teams</h3><div class="qt">${FR.map(f=>{const p=R.caps.find(x=>x.team===f[0]);return `<button data-qt="${f[0]}" class="${p?'on':''}"><tl-g class="tl" data-t="${f[0]}"></tl-g>${p?esc(p.bot?'Computer':p.name):'Open'}${p&&p.id===uid?'<span class="act me">You</span>':!mine&&(!p||host&&p.bot)?'<span class="act">Pick</span>':host&&!p?'<span class="act">+ Add</span>':host&&p.bot?'<span class="act rm">✕ Remove</span>':''}</button>`}).join('')}</div>
+  ${host?`<button id="qstart" ${n<2||!mine?'disabled':''}>${!mine?'Pick your team to start':n<2?'Add 1 more team to start':`Start auction (${n} teams)`}</button>`:''}
   <button id="qinv" class="alt">Invite friends</button><button id="qx" class="alt">Leave room</button>
   <h3 class="lb-h">Players in this auction (${R.cards.length})</h3><div class="qc pics">${R.cards.map(c=>`<div>${face(c)}</div>`).join('')}</div>`);if(ch)paint()}
 const face=c=>c.img?`<img class="qface" src="${esc(c.img)}" alt="${esc(c.name)}">`:`<span>${esc(c.name.replace(/\s*#\d+\s*$/,''))}</span>`;
@@ -1888,4 +1888,9 @@ html body #hx button.red{background:#b51b33;border-color:#ff5468}
 html body #hx button.plain{background:none;border-color:#8fa2e055;color:#aebbe6}
 </style>
 <style id="overlay-fix">html body.rooms>#hx{display:grid!important}html body.rooms>#eyeSheet:not([hidden]){display:block!important}</style>
+<style id="tap-look">
+html body #qp .qt button .act{display:block;margin:5px auto 0;padding:3px 2px;border-radius:99px;background:#ffc21a;color:#1a1000;font:700 10px 'Exo 2',sans-serif;white-space:nowrap}
+html body #qp .qt button .act.rm{background:#d9203a;color:#fff}
+html body #qp .qt button .act.me{background:#1fb873;color:#fff}
+</style>
 </body></html>
