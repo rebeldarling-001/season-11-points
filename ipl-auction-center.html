@@ -1579,7 +1579,8 @@ const liveC=()=>R.cards.find(c=>c.status==='live'),count=id=>R.cards.filter(c=>c
 function bidAs(id,card,amt){const c=liveC(),p=R.caps.find(x=>x.id===id);
   if(!c||!p||c.id!==card||c.bidder===id||!(amt>+c.bid)||amt>p.purse-Math.max(0,4-count(id))||count(id)>=5||Date.parse(c.ends)<=Date.now())return;
   c.bid=amt;c.bidder=id;c.ends=new Date(Date.now()+10000).toISOString();push();load()}
-const people={};let eye,sheet,took=null;
+const people={};let eye,sheet,took=null,hseen=0;
+document.addEventListener('click',e=>{if(sheet&&!sheet.hidden&&(e.target.closest('#eyeSheet [data-close]')||!e.target.closest('#eyeSheet,#eyeBtn,[data-kick],#ask')))sheet.hidden=true},true);
 function hostExit(){$q('#hx')?.remove();const others=Object.values(people).filter(x=>x.uid!==uid&&Date.now()-x.at<12000&&!banned(x.uid));
   const d=document.createElement('div');d.id='hx';
   d.innerHTML=`<div><h4>You are the host</h4>${others.length?'<p>Leave and make someone else the host:</p>'+others.map(x=>`<button data-hx="${esc(x.uid)}">${esc(x.name)}</button>`).join(''):'<p>No one else is online to take over.</p>'}<button data-hx="all" class="red">Close room for everyone</button><button data-hx="no" class="plain">Cancel</button></div>`;
@@ -1605,10 +1606,12 @@ async function kick(id){const x=people[id];if(!host||!x)return;sheet.hidden=true
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kick]');if(b)kick(b.dataset.kick)});
 function beat(){if(gone||!ch||!myName)return;ch.send({type:'broadcast',event:'here',payload:{uid,name:myName,host}});people[uid]={uid,name:myName,host,at:Date.now()};paint()}
 function paint(){if(!eye){eye=document.createElement('button');eye.id='eyeBtn';eye.setAttribute('aria-label','People in this room');sheet=document.createElement('div');sheet.id='eyeSheet';sheet.hidden=true;document.body.append(sheet);eye.onclick=()=>{sheet.hidden=!sheet.hidden;paint()}}
-  const t=Date.now(),all=Object.values(people).map(x=>({...x,on:t-x.at<12000})).sort((a,b)=>b.on-a.on||!!b.host-!!a.host),n=all.filter(x=>x.on).length;
+  const t=Date.now(),list=Object.values(people).map(x=>({...x,on:t-x.at<12000}));
+  if(!host&&hname&&!list.some(x=>x.host&&x.name===hname))list.push({uid:'',name:hname,host:true,on:t-hseen<12000});
+  const all=list.sort((a,b)=>b.on-a.on||!!b.host-!!a.host),n=all.filter(x=>x.on).length;
   const bx=ui&&!ui.hidden&&ui.querySelector('.lb-head'),rb=$q('#rbar');if(bx){if(eye.parentNode!==bx)bx.append(eye)}else if(rb&&eye.parentNode!==rb)rb.insertBefore(eye,rb.querySelector('[data-r="share"]'));
   eye.innerHTML=`<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>${n}`;
-  if(!sheet.hidden)sheet.innerHTML=`<h4>${n} online, ${all.length} joined</h4>`+all.map(x=>{const c=R&&R.caps.find(k=>k.id===x.uid);return `<div class="${x.on?'on':''}"><i></i><b>${esc(x.name)}${x.uid===uid?' (you)':''}</b><small>${x.host?'Host · ':''}${c?esc(c.team):'Watching'}${x.on?'':' · offline'}</small>${host&&x.uid!==uid?`<button data-kick="${esc(x.uid)}">Remove</button>`:''}</div>`}).join('')}
+  if(!sheet.hidden)sheet.innerHTML=`<h4><span>In this room</span><em>${n} online · ${all.length} joined</em><button data-close aria-label="Close">✕</button></h4>`+all.map(x=>{const c=R&&R.caps.find(k=>k.id===x.uid);return `<div class="${x.on?'on':''}"><i>${esc([...String(x.name)][0]||'?').toUpperCase()}</i><b>${esc(x.name)}${x.uid===uid?' (you)':''}</b><small>${x.host?'Host · ':''}${c?esc(c.team):'Watching'}${x.on?'':' · offline'}</small>${host&&x.uid!==uid?`<button data-kick="${esc(x.uid)}">Remove</button>`:''}</div>`}).join('')}
 setInterval(beat,4000);
 function push(){if(gone)return;save();if(host&&ch)ch.send({type:'broadcast',event:'state',payload:{hn:myName,rn:rname,now:Date.now(),phase:R.phase,caps:R.caps,cards:R.cards.map(({img,name,...c})=>c)}})}
 function open(c,isHost,done){code=c;host=isHost;
@@ -1620,9 +1623,9 @@ function open(c,isHost,done){code=c;host=isHost;
    .on('broadcast',{event:'took'},({payload:p})=>{if(took)took(p.uid)})
    .on('broadcast',{event:'hello'},()=>push())
    .on('broadcast',{event:'closed'},()=>{if(!host){say('The host closed the room');leave()}})
-   .on('broadcast',{event:'join'},({payload:p})=>{if(!host||R.phase!=='lobby'||banned(p.uid))return;R.caps=R.caps.filter(x=>x.id!==p.uid&&!(x.team===p.team&&x.bot));if(!R.caps.some(x=>x.team===p.team))R.caps.push(cap(p.uid,p.name,p.team));push();lobby()})
+   .on('broadcast',{event:'join'},({payload:p})=>{if(!host||R.phase!=='lobby'||banned(p.uid))return;R.caps=R.caps.filter(x=>x.id!==p.uid&&!(x.team===p.team&&x.bot));if(p.team&&!R.caps.some(x=>x.team===p.team))R.caps.push(cap(p.uid,p.name,p.team));push();lobby()})
    .on('broadcast',{event:'bid'},({payload:p})=>{if(host&&!banned(p.uid))bidAs(p.uid,p.card,p.amt)})
-   .on('broadcast',{event:'state'},({payload:s})=>{if(host)return;if(!got){got=true;setTimeout(save)}if(hname&&hname!==s.hn&&$q('#rbar')){$q('#rbar').remove();hname=s.hn;rname=s.rn||'';bar()}hname=s.hn;rname=s.rn||'';const was=R.phase,d=Date.now()-s.now;
+   .on('broadcast',{event:'state'},({payload:s})=>{if(host)return;hseen=Date.now();if(!got){got=true;setTimeout(save)}if(hname&&hname!==s.hn&&$q('#rbar')){$q('#rbar').remove();hname=s.hn;rname=s.rn||'';bar()}hname=s.hn;rname=s.rn||'';const was=R.phase,d=Date.now()-s.now;
      R.caps=s.caps;R.phase=s.phase;s.cards.forEach(n=>{const o=R.cards.find(x=>x.id===n.id);if(o){Object.assign(o,n);if(n.ends)o.ends=new Date(Date.parse(n.ends)+d).toISOString()}});
      if(s.phase==='lobby'){if(was!=='lobby'){reset();load()}lobby()}else if(s.phase==='over'){if(was!=='over'){load();bar();over()}}else if(was==='over'){reset();if(s.phase==='shuffle')shuffle();else play()}else if(was==='lobby'){if(s.phase==='shuffle')shuffle();else play()}else if(was==='shuffle'&&s.phase==='play')play();else if(s.phase==='play')load()})
    .subscribe(st=>{if(st==='SUBSCRIBED'){done();beat()}})}
@@ -1652,8 +1655,8 @@ function lobby(){
   if(R.phase!=='lobby')return;announce();const mine=R.caps.find(x=>x.id===uid),n=R.caps.length;
   const hn=host?myName:hname||'Host';
   box(`<div class="lb-head"><h2>${esc(title(rname,hn))}</h2><p>Hosted by ${esc(hn)}</p><div class="lb-meta"><div><small>Room code</small><b>${code}</b></div><div><small>Teams joined</small><b>${n} / 10</b></div></div></div>
-  <p class="lb-status">${mine?host?'Tap <b>+ Add</b> to put a computer in a team. Tap <b>✕ Remove</b> to take it out.':'Waiting for the host to start':'First, tap a team to make it yours'}</p>
-  <h3 class="lb-h">Teams</h3><div class="qt">${FR.map(f=>{const p=R.caps.find(x=>x.team===f[0]);return `<button data-qt="${f[0]}" class="${p?'on':''}"><tl-g class="tl" data-t="${f[0]}"></tl-g>${p?esc(p.bot?'Computer':p.name):'Open'}${p&&p.id===uid?'<span class="act me">You</span>':!mine&&(!p||host&&p.bot)?'<span class="act">Pick</span>':host&&!p?'<span class="act">+ Add</span>':host&&p.bot?'<span class="act rm">✕ Remove</span>':''}</button>`}).join('')}</div>
+  <p class="lb-status">${mine?host?'Wrong team? Tap yours to undo. Tap <b>+ Add</b> to put a computer in a team. Tap <b>✕ Remove</b> to take it out.':'Waiting for the host to start. Wrong team? Tap yours to undo':'First, tap a team to make it yours'}</p>
+  <h3 class="lb-h">Teams</h3><div class="qt">${FR.map(f=>{const p=R.caps.find(x=>x.team===f[0]);return `<button data-qt="${f[0]}" class="${p?'on':''}"><tl-g class="tl" data-t="${f[0]}"></tl-g>${p?esc(p.bot?'Computer':p.name):'Open'}${p&&p.id===uid?'<span class="act me">You ✕ Undo</span>':!mine&&(!p||host&&p.bot)?'<span class="act">Pick</span>':host&&!p?'<span class="act">+ Add</span>':host&&p.bot?'<span class="act rm">✕ Remove</span>':''}</button>`}).join('')}</div>
   ${host?`<button id="qstart" ${n<2||!mine?'disabled':''}>${!mine?'Pick your team to start':n<2?'Add 1 more team to start':`Start auction (${n} teams)`}</button>`:''}
   <button id="qinv" class="alt">Invite friends</button><button id="qx" class="alt">Leave room</button>
   <h3 class="lb-h">Players in this auction (${R.cards.length})</h3><div class="qc pics">${R.cards.map(c=>`<div>${face(c)}</div>`).join('')}</div>`);if(ch)paint()}
@@ -1689,7 +1692,7 @@ html body #qp #qs .sc u img{position:static;width:84%!important;height:100%!impo
       setTimeout(()=>{const g=k/deck.length*6.283;move(el,[{transform:home,opacity:1},{transform:at(cx+Math.cos(g)*W*.42,cy+Math.sin(g)*H*.36,g*57),opacity:1,offset:.55},{transform:at(cx+Math.cos(g)*W,cy+Math.sin(g)*H,g*90,.3),opacity:0}],{duration:850})},3150)});
   },4500)}
 function bar(){if($q('#rbar'))return;const d=document.createElement('div');d.id='rbar';
-  d.innerHTML=`<div><b>${esc(title(rname,host?myName:hname||'Host'))}</b><small>Code <em>${esc(code)}</em>${host&&pw?` · Pass <em>${esc(pw)}</em>`:''}</small></div><button data-r="share">Share</button><button data-r="exit">Exit</button>`;
+  d.innerHTML=`<div><b>${esc(title(rname,host?myName:hname||'Host'))}</b><small>Code <em>${esc(code)}</em></small>${pw?`<small>Pass <em>${esc(pw)}</em></small>`:''}</div><button data-r="share">Share</button><button data-r="exit">Exit</button>`;
   $q('#winner').before(d);if(ch)paint()}
 function over(){if($q('#rover'))return;const d=document.createElement('div');d.id='rover';
   d.innerHTML=`<h3>Auction over</h3>${host?'<button data-r="same">Play again with same teams</button><button data-r="teams">Change teams</button>':'<p>Waiting for the host to start again</p>'}<button data-r="exit">Exit to rooms</button>`;
@@ -1722,6 +1725,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#qp button');if(
   if(id==='qx'){if(!ch)ui.hidden=true;else if(host)hostExit();else leave()}
   if(t){const p=R.caps.find(x=>x.team===t),mine=R.caps.find(x=>x.id===uid);
     if(!mine){if(p&&!p.bot)return say('Team taken');if(host){R.caps=R.caps.filter(x=>x!==p);R.caps.push(cap(uid,myName,t))}else ch.send({type:'broadcast',event:'join',payload:{uid,name:myName,team:t}})}
+    else if(p&&p.id===uid){if(host)R.caps=R.caps.filter(x=>x!==p);else ch.send({type:'broadcast',event:'join',payload:{uid,name:myName,team:''}})}
     else if(host){if(!p)R.caps.push(bot(t));else if(p.bot)R.caps=R.caps.filter(x=>x!==p)}
     push();lobby()}
   if(id==='qall'){FR.forEach(f=>{if(!R.caps.some(x=>x.team===f[0]))R.caps.push(bot(f[0]))});push();lobby()}
@@ -1824,7 +1828,7 @@ html body #show#show .purses s{position:absolute;left:0;bottom:0;height:.8cqw;ba
 #rbar div{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}#rbar small{display:block;color:#aebbe6}#rbar em{font-style:normal;font-weight:700;color:#ffd45c}
 html body #rbar button{width:auto;margin:0;padding:7px 12px!important;box-shadow:none!important;font-size:11px}
 #rover{background:#0b1740;color:#fff;border:2px solid #ffd45c;border-radius:16px;padding:14px;margin:8px 0;text-align:center}
-#rover h3{margin:0 0 10px;font:700 22px 'Chakra Petch',sans-serif;color:#ffd45c}html body #rover button{width:100%;margin:0 0 10px}</style><style>body:not(.bidopen) #bidBox,body:not(.bidopen) #stage .card{visibility:hidden!important}</style>
+#rover h3{margin:0 0 10px;font:700 22px 'Chakra Petch',sans-serif;color:#ffd45c}html body #rover button{width:100%;margin:0 0 10px}</style><style>body:not(.bidopen) #stage .card{visibility:hidden!important}body:not(.bidopen) #bidBox{opacity:.4;pointer-events:none}</style>
 <style id="rooms-look">
 html body #roomsHome #rhead{display:flex;align-items:center;gap:8px;margin:26px 0 12px;font:italic 700 22px 'Chakra Petch',sans-serif;color:#fff}
 html body #roomsHome #rhead span{margin-right:auto}
@@ -1893,4 +1897,20 @@ html body #qp .qt button .act{display:block;margin:5px auto 0;padding:3px 2px;bo
 html body #qp .qt button .act.rm{background:#d9203a;color:#fff}
 html body #qp .qt button .act.me{background:#1fb873;color:#fff}
 </style>
+<style id="eye-top">
+html body #eyeSheet{left:10px;right:10px;bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));width:auto;max-width:440px;margin:0 auto;max-height:60vh;padding:0 14px 8px;border:1.5px solid #0000;border-radius:22px;background:linear-gradient(165deg,#1b3380,#070e2c 60%) padding-box,linear-gradient(135deg,#ffe9a0,#8a6200 45%,#ffd45c) border-box;box-shadow:0 18px 40px #000d,0 0 0 100vmax #02061799;animation:eyedrop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes eyedrop{from{opacity:0;transform:translateY(-24px)}}
+html body #eyeSheet h4{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;margin:0 -14px 8px;padding:14px;background:#14286a;border-bottom:1px solid #ffd45c55;font:italic 700 18px 'Chakra Petch',sans-serif;color:#ffd45c}
+html body #eyeSheet h4 span{margin-right:auto}
+html body #eyeSheet h4 em{font:600 11.5px 'Exo 2',sans-serif;color:#cfd8ff}
+html body #eyeSheet h4 button{width:30px;height:30px;margin:0;padding:0;border:1px solid #ffffff40;border-radius:50%;background:#0006;color:#fff;box-shadow:none;font:700 13px sans-serif}
+html body #eyeSheet div{grid-template-columns:40px 1fr auto;column-gap:12px;margin:0 0 8px;padding:10px;border:1px solid #ffffff1f;border-radius:14px;background:#040a1eb0}
+html body #eyeSheet div i{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(#fff0ad,#ffc21a 55%,#c98600);color:#231600;font:italic 700 19px 'Chakra Petch',sans-serif}
+html body #eyeSheet div i::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;border:2px solid #081033;background:#7a86ad}
+html body #eyeSheet div.on i{background:linear-gradient(#fff0ad,#ffc21a 55%,#c98600)}
+html body #eyeSheet div.on i::after{background:#2fe08a}
+</style>
+<style id="eye-fix">html body #eyeSheet div b{grid-column:2;grid-row:1;align-self:end}html body #eyeSheet div small{grid-column:2;grid-row:2;align-self:start}html body #eyeSheet div i{grid-column:1;grid-row:1/span 2}html body #eyeSheet h4 button{flex:none!important;width:30px!important;min-height:0!important;height:30px!important;padding:0!important;background:#0006!important;color:#fff!important;border:1px solid #ffffff40!important;box-shadow:none!important}</style>
+<style id="eye-layer">html body #rbar #eyeBtn{z-index:auto}</style>
+<style id="no-blank">html body #show#show .purses{justify-content:flex-start;padding-top:14cqw}#rbar small{white-space:nowrap}</style>
 </body></html>
