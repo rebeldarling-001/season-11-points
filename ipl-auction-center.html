@@ -1545,12 +1545,16 @@ function list(){const on=open_.filter(r=>r.live).length;
 list();if(invite)tab(true);
 const hub=sb.channel('ipl-rooms',{config:{presence:{key:uid}}});
 const seen={};
-function refresh(){const t=Date.now();open_=Object.values(seen).filter(r=>t-r.at<12000);list()}
-hub.on('broadcast',{event:'gone'},({payload:r})=>{delete seen[r.code];refresh()})
+let dbRooms=[];
+function oops(w,r){let d=document.getElementById('dberr');if(!d){d=document.createElement('p');d.id='dberr';d.style.cssText='color:#ff8a8a;text-align:center;word-break:break-word';document.querySelector('#rlist').after(d)}d.dataset[w]=r.error?'Room '+w+' error: '+r.error.message:'';d.textContent=[d.dataset.save,d.dataset.list].filter(Boolean).join(' | ')||'Online room list: connected (v2)'}
+function refresh(){const t=Date.now(),m={};dbRooms.forEach(r=>m[r.code]=r);Object.values(seen).filter(r=>t-r.at<12000).forEach(r=>m[r.code]=r);open_=Object.values(m);list()}
+function pull(){rpc0('ipl_room_list').then(r=>{oops('list',r);if(!r.error){dbRooms=r.data||[];refresh()}})}
+pull();
+hub.on('broadcast',{event:'gone'},({payload:r})=>{delete seen[r.code];dbRooms=dbRooms.filter(x=>x.code!==r.code);refresh()})
  .on('broadcast',{event:'room'},({payload:r})=>{seen[r.code]={...r,at:Date.now()};refresh()})
  .subscribe(st=>{if(st==='SUBSCRIBED')announce()});
-function announce(){if(gone||!host||!R||R.phase==='over')return;hub.send({type:'broadcast',event:'room',payload:{code,host:myName,lock:!!pw,teams:R.caps.length,live:R.phase!=='lobby'}})}
-setInterval(()=>{announce();refresh()},3000);
+function announce(){if(gone||!host||!R||R.phase==='over')return;hub.send({type:'broadcast',event:'room',payload:{code,host:myName,lock:!!pw,teams:R.caps.length,live:R.phase!=='lobby'}});rpc0('ipl_room_put',{p_code:code,p_host:myName,p_lock:!!pw,p_teams:R.caps.length,p_live:R.phase!=='lobby'}).then(r=>oops('save',r))}
+setInterval(()=>{announce();pull();refresh()},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){announce();if(host&&R)push()}});
 home.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tab)tab(b.dataset.tab==='j');
@@ -1595,7 +1599,7 @@ async function begin(join){
   me={id:uid,token:''};fake();box('<h2>Connecting…</h2>');
   open(c,!join,()=>{if(!join)return lobby();ch.send({type:'broadcast',event:'hello',payload:{}});
     setTimeout(()=>{if(!got){say('Wrong password, or the room is closed');setTimeout(leave,2200)}},5000)})}
-let gone=false;const leave=()=>{if(gone)return;gone=true;clearInterval(loop);if(host&&ch){ch.send({type:'broadcast',event:'closed',payload:{}});hub.send({type:'broadcast',event:'gone',payload:{code}})}try{sessionStorage.setItem('ipl_skip',1);sessionStorage.removeItem('ipl_room');localStorage.removeItem('ipl_room')}catch(e){}setTimeout(()=>location.reload(),300)};
+let gone=false;const leave=()=>{if(gone)return;gone=true;clearInterval(loop);if(host&&ch){ch.send({type:'broadcast',event:'closed',payload:{}});hub.send({type:'broadcast',event:'gone',payload:{code}});rpc0('ipl_room_drop',{p_code:code}).then(()=>{})}try{sessionStorage.setItem('ipl_skip',1);sessionStorage.removeItem('ipl_room');localStorage.removeItem('ipl_room')}catch(e){}setTimeout(()=>location.reload(),900)};
 function save(){if(gone||!R||!code)return;const v=JSON.stringify({t:Date.now(),uid,code,pw,myName,host,sent,R:host?{phase:R.phase,caps:R.caps,cards:R.cards.map(({img,name,...c})=>c)}:null});
   try{sessionStorage.setItem('ipl_room',v);localStorage.setItem('ipl_room',v)}catch(e){}}
 async function resume(v){const r=await from0('ipl_cards').select('*').order('id');if(r.error)return say('Could not resume. Refresh to try again');
