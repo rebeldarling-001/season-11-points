@@ -714,7 +714,7 @@ html body #quick{display:flex;gap:8px;margin:8px 0}html body #quick button{flex:
 html body #addP{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr)}html body #npName{grid-column:2/-1}html body #plList .pr{grid-template-columns:44px minmax(0,1fr) 52px 56px 44px!important}html body #plList .pr input{min-width:0;padding-left:6px;padding-right:6px}</style>
 <div id="picker" class="box" hidden></div>
 <div id="join" class="box"><input id="cname" maxlength="24" placeholder="Captain name"><button id="joinBtn">Request to join as captain</button></div>
-<button id="viewBtn" class="alt">👥 View players</button>
+<button id="viewBtn" class="alt">👥 Player Pool</button>
 <div id="me" class="box" hidden></div>
 <div id="myCards" hidden></div>
 <div id="admin" hidden><h2>Admin</h2>
@@ -888,7 +888,7 @@ function teamOf(id){const list=caps.filter(c=>c.status==='approved').sort((a,b)=
   const own=FR.find(f=>f[0]===c.team);if(own)return own;const free=FR.filter(f=>!list.some(x=>x.team===f[0]));return free[list.filter(x=>!x.team).indexOf(c)%free.length]||null}
 let pick='',teamDb=false,picking=false;
 function picker(mine){
-  const box=$('picker');box.hidden=!teamDb||!!mine?.team;if(box.hidden)return;
+  const box=$('picker');box.hidden=!teamDb||!!mine?.team||(!mine&&!/captain/i.test(location.search+location.hash));if(box.hidden)return;
   const taken=t=>caps.some(c=>c.team===t&&['pending','approved'].includes(c.status));if(taken(pick))pick='';
   const h=`<p>${mine?'Choose your team':'Choose a team, then send your request'}</p><div>${FR.map(f=>`<button type="button" data-team="${f[0]}" aria-label="${f[0]}" style="--t1:${f[1]};--t2:${f[2]};--td:${f[3]};--tt:${f[4]}" class="${pick===f[0]?'on':''}" aria-pressed="${pick===f[0]}"${taken(f[0])?' disabled':''}><b>${f[0]}</b>${taken(f[0])?'<small>Taken</small>':''}</button>`).join('')}</div>`;
   if(box._h!==h)box.innerHTML=box._h=h;
@@ -997,7 +997,7 @@ function render(){
   if(!intro&&!zooming&&html!==last){$('stage').innerHTML=last=html;
     if(live){if(shown!==live.id){const el=$('stage').querySelector('.card'),fx='fx-'+['flip','meteor','spin','dash','door','warp','swing','glitch'][(cards.length-left)%8];el.style.visibility='hidden';walkout(live,()=>{const k=$('stage').querySelector('.card');if(k){k.style.visibility='';k.classList.add('in',fx)}})}else if(price!==live.bid)$('stage').querySelector('.score b').classList.add('bump')}
     shown=live&&live.id;price=live&&live.bid}
-  $('bidBox').hidden=!(ok&&live);if(!live||(shownFor!==live.id&&!(+live.bid>0)))document.body.classList.remove('bidopen');$('join').hidden=!!mine;$('me').hidden=!mine;
+  $('bidBox').hidden=!(ok&&live);if(!live||(shownFor!==live.id&&!(+live.bid>0)))document.body.classList.remove('bidopen');$('join').hidden=!!mine||!/captain/i.test(location.search+location.hash);$('me').hidden=!mine;
   if(mine)$('me').innerHTML=ok?`${badge(mine.id)} <b>${esc(mine.name)}</b> · Purse ₹${mine.purse} Cr`:'Request sent. Waiting for admin approval.';
   myCards(mine,ok);picker(mine);
   const ap=caps.filter(c=>c.status==='approved').map(c=>({...c,s:sold.filter(k=>k.bidder===c.id)})).map(c=>({...c,t:c.s.reduce((n,k)=>n+k.stars,0)})).sort((x,y)=>y.t-x.t||y.purse-x.purse);
